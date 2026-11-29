@@ -1,0 +1,16 @@
+# AKS: images come from your Azure Container Registry (Lesson 10).
+# deploy/azure/04-deploy.sh replaces ACR_NAME and IMAGE_TAG before applying.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+  - hpa.yaml
+images:
+  - name: northstar/position-api
+    newName: ACR_NAME.azurecr.io/northstar/position-api
+    newTag: IMAGE_TAG
+  - name: northstar/mcp-server
+    newName: ACR_NAME.azurecr.io/northstar/mcp-server
+    newTag: IMAGE_TAG
+patches:
+  - path: service-loadbalancer.yaml

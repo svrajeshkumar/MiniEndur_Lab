@@ -1,0 +1,5 @@
+portfolio_id:int,name:string,business_unit:string,commodity:string,desk:string
+101,NS_PWR_DE_FLOW,NS POWER TRADING - BU,Power,German Power Flow
+102,NS_PWR_UK_ORIGINATION,NS POWER TRADING - BU,Power,UK Power Origination
+201,NS_GAS_TTF_TRADING,NS GAS TRADING - BU,Natural Gas,TTF Trading
+202,NS_GAS_NBP_STORAGE,NS GAS TRADING - BU,Natural Gas,NBP Storage

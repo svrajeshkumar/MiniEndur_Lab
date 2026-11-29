@@ -1,0 +1,9 @@
+# Use after Lesson 11: Azure Managed Redis + Event Hubs instead of in-cluster Redis.
+# REDIS_URL and KAFKA_SASL_PASSWORD come from the northstar-secrets Secret (it overrides the ConfigMap).
+# Pass the bootstrap server: --set config.KAFKA_BOOTSTRAP=<eventhubs-namespace>.servicebus.windows.net:9093
+redis:
+  enabled: false
+config:
+  NS_CACHE: redis
+  NS_BUS: kafka
+  KAFKA_BOOTSTRAP: ""

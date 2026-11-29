@@ -1,0 +1,10 @@
+party_id:int,short_name:string,long_name:string,party_class:string,int_ext:string,legal_entity:string
+20001,NORTHSTAR ENERGY - LE,NorthStar Energy Holdings Ltd,Legal Entity,Internal,
+20002,NS POWER TRADING - BU,NorthStar Power Trading Desk,Business Unit,Internal,NORTHSTAR ENERGY - LE
+20003,NS GAS TRADING - BU,NorthStar Gas Trading Desk,Business Unit,Internal,NORTHSTAR ENERGY - LE
+30001,ATLAS POWER - LE,Atlas Power Ltd (fictional),Legal Entity,External,
+30002,ATLAS POWER - BU,Atlas Power Trading,Business Unit,External,ATLAS POWER - LE
+30003,BLUE RIVER GAS - BU,Blue River Gas Supply (fictional),Business Unit,External,BLUE RIVER GAS - LE
+30004,HELIOS RENEWABLES - BU,Helios Renewables (fictional),Business Unit,External,HELIOS RENEWABLES - LE
+30005,EEX - BU,European Energy Exchange,Business Unit,External,EEX - LE
+30006,ICE ENDEX - BU,ICE Endex,Business Unit,External,ICE ENDEX - LE

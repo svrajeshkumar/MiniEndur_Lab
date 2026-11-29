@@ -1,0 +1,10 @@
+tran_num:int,type_name:string,value:string
+1001,Broker,None
+1001,Strategy,Winter Hedge
+1002,Broker,Exchange
+1004,Strategy,PPA Hedge
+1004,PPA Reference,HEL-PPA-0042
+1005,Strategy,Winter Supply
+1007,Strategy,Storage Optionality
+1011,Strategy,Storage Release
+1013,Strategy,Summer Peak

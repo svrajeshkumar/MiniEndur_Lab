@@ -1,0 +1,36 @@
+# Defaults = Docker Desktop Kubernetes. AKS overrides live in values-aks.yaml.
+image:
+  registry: ""                 # e.g. myacr.azurecr.io  (empty = local images)
+  tag: dev
+  pullPolicy: IfNotPresent
+
+positionApi:
+  replicas: 1
+  service:
+    type: ClusterIP
+    port: 80
+  resources:
+    requests: {cpu: 100m, memory: 256Mi}
+    limits: {cpu: 500m, memory: 512Mi}
+  autoscaling:
+    enabled: false
+    minReplicas: 2
+    maxReplicas: 6
+    targetCPU: 70
+
+mcpServer:
+  enabled: true
+  resources:
+    requests: {cpu: 50m, memory: 192Mi}
+    limits: {cpu: 250m, memory: 384Mi}
+
+redis:
+  enabled: true                # false when using Azure Managed Redis (Lesson 11)
+
+config:
+  NS_CACHE: redis
+  NS_BUS: memory
+  REDIS_URL: redis://redis:6379/0
+  NS_DATA: /app/data
+
+existingSecret: northstar-secrets   # optional Secret with REDIS_URL / KAFKA_SASL_PASSWORD

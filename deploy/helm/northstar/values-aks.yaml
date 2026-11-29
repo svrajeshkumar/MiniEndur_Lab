@@ -1,0 +1,11 @@
+# helm upgrade --install northstar deploy/helm/northstar -n northstar --create-namespace \
+#   -f deploy/helm/northstar/values-aks.yaml --set image.registry=<acr>.azurecr.io --set image.tag=<tag>
+image:
+  pullPolicy: Always
+positionApi:
+  service:
+    type: LoadBalancer         # lab only; Lesson 42 switches to ingress + TLS
+  autoscaling:
+    enabled: true
+redis:
+  enabled: true                # CI adds values-managed.yaml (redis off, Event Hubs on)

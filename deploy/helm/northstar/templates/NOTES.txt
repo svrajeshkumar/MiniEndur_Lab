@@ -1,0 +1,8 @@
+NorthStar is deploying to namespace {{ .Release.Namespace }}.
+
+  kubectl -n {{ .Release.Namespace }} get pods,svc
+{{- if eq .Values.positionApi.service.type "LoadBalancer" }}
+  kubectl -n {{ .Release.Namespace }} get svc position-api   # wait for EXTERNAL-IP, then open http://<ip>/docs
+{{- else }}
+  kubectl -n {{ .Release.Namespace }} port-forward svc/position-api 8000:80   # then open http://localhost:8000/docs
+{{- end }}

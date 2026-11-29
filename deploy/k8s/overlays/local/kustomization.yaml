@@ -1,0 +1,25 @@
+# Docker Desktop Kubernetes: uses the images you built locally (Lesson 6)
+#   kubectl apply -k deploy/k8s/overlays/local
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+images:
+  - name: northstar/position-api
+    newTag: dev
+  - name: northstar/mcp-server
+    newTag: dev
+patches:
+  - target: {kind: Deployment, name: position-api}
+    patch: |-
+      - op: replace
+        path: /spec/replicas
+        value: 1
+      - op: add
+        path: /spec/template/spec/containers/0/imagePullPolicy
+        value: IfNotPresent
+  - target: {kind: Deployment, name: mcp-server}
+    patch: |-
+      - op: add
+        path: /spec/template/spec/containers/0/imagePullPolicy
+        value: IfNotPresent

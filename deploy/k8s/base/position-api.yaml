@@ -1,0 +1,55 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: position-api
+  labels: {app: position-api}
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: position-api}
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxSurge: 1, maxUnavailable: 0}   # zero-downtime updates
+  template:
+    metadata:
+      labels: {app: position-api}
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+      containers:
+        - name: api
+          image: northstar/position-api:dev
+          ports:
+            - name: http
+              containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: northstar-config
+            - secretRef:                     # created from Key Vault values in Lesson 11 (optional before that)
+                name: northstar-secrets
+                optional: true
+          readinessProbe:
+            httpGet: {path: /health, port: http}
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: {path: /health, port: http}
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          resources:
+            requests: {cpu: 100m, memory: 256Mi}
+            limits: {cpu: 500m, memory: 512Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: position-api
+spec:
+  selector: {app: position-api}
+  ports:
+    - name: http
+      port: 80
+      targetPort: http

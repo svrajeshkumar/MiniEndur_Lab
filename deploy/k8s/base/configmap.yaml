@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: northstar-config
+data:
+  NS_CACHE: "redis"                  # positions live in Redis
+  NS_BUS: "memory"                   # switch to "kafka" once Kafka/Event Hubs is wired (Lesson 11)
+  REDIS_URL: "redis://redis:6379/0"  # in-cluster Redis Service
+  NS_DATA: "/app/data"

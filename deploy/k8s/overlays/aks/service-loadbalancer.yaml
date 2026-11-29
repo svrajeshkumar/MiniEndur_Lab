@@ -1,0 +1,8 @@
+# Lab only: a public IP so you can reach the API from your browser.
+# Lesson 42 replaces this with an ingress + TLS; Lesson 37 puts API Management in front.
+apiVersion: v1
+kind: Service
+metadata:
+  name: position-api
+spec:
+  type: LoadBalancer

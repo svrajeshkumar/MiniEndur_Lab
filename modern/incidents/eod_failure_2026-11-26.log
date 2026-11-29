@@ -1,0 +1,8 @@
+2026-11-26 21:00:02 INFO  EOD batch started run_id=EOD-20261126
+2026-11-26 21:04:10 INFO  step=load_trades status=OK rows=1342 duration_s=248
+2026-11-26 21:09:55 WARN  step=load_curves index=TTF points_loaded=14 expected=36 status=INCOMPLETE
+2026-11-26 21:10:01 INFO  step=load_curves index=DE-LU Base points_loaded=48 expected=48 status=OK
+2026-11-26 21:41:37 INFO  step=valuation status=OK duration_s=1896
+2026-11-26 21:42:00 WARN  step=pnl_check portfolio=NS_GAS_TTF_TRADING pnl_change=+4210000 threshold=500000 status=BREACH
+2026-11-26 21:42:01 ERROR step=publish_pnl status=FAILED reason="P&L control breach, publication blocked"
+2026-11-26 21:42:02 INFO  EOD batch finished run_id=EOD-20261126 status=FAILED

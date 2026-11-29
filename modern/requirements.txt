@@ -1,0 +1,7 @@
+fastapi>=0.110
+uvicorn>=0.29
+scikit-learn>=1.4
+mcp>=1.2
+redis>=5.0
+kafka-python>=2.0.2
+pytest>=8.0

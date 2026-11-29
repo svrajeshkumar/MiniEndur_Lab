@@ -1,0 +1,70 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: position-api
+  labels:
+    app: position-api
+    {{- include "northstar.labels" . | nindent 4 }}
+spec:
+  {{- if not .Values.positionApi.autoscaling.enabled }}
+  replicas: {{ .Values.positionApi.replicas }}
+  {{- end }}
+  selector:
+    matchLabels: {app: position-api}
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxSurge: 1, maxUnavailable: 0}
+  template:
+    metadata:
+      labels: {app: position-api}
+      annotations:
+        checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
+    spec:
+      securityContext: {runAsNonRoot: true, runAsUser: 10001}
+      containers:
+        - name: api
+          image: {{ include "northstar.image" (list . "position-api") }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - {name: http, containerPort: 8000}
+          envFrom:
+            - configMapRef: {name: northstar-config}
+            - secretRef: {name: {{ .Values.existingSecret }}, optional: true}
+          readinessProbe:
+            httpGet: {path: /health, port: http}
+            initialDelaySeconds: 5
+          livenessProbe:
+            httpGet: {path: /health, port: http}
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          resources:
+            {{- toYaml .Values.positionApi.resources | nindent 12 }}
+          securityContext: {allowPrivilegeEscalation: false}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: position-api
+  labels:
+    {{- include "northstar.labels" . | nindent 4 }}
+spec:
+  type: {{ .Values.positionApi.service.type }}
+  selector: {app: position-api}
+  ports:
+    - {name: http, port: {{ .Values.positionApi.service.port }}, targetPort: http}
+{{- if .Values.positionApi.autoscaling.enabled }}
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: position-api
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: position-api}
+  minReplicas: {{ .Values.positionApi.autoscaling.minReplicas }}
+  maxReplicas: {{ .Values.positionApi.autoscaling.maxReplicas }}
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: {type: Utilization, averageUtilization: {{ .Values.positionApi.autoscaling.targetCPU }}}
+{{- end }}
