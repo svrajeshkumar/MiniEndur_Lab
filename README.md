@@ -1,12 +1,9 @@
 # MiniEndur Lab — ETRM Unlocked
 
-A small, free practice environment for the **ETRM Unlocked OpenJVS & OpenComponents MasterClass**.
+A free, Endur-style development environment for the **ETRM Unlocked OpenJVS & OpenComponents MasterClass**.
 It runs on any Windows laptop with only a JDK. You don't need an Endur licence, a database or internet access.
 
-> **Important:** MiniEndur is a *learning mock*. It copies the **concepts** of Endur development
-> (ab_tran, deal vs tran numbers, statuses, Tables, scripts, ops services) using clean-room code.
-> It is **not** ION/Openlink software and contains no vendor code. Class names were chosen to
-> feel familiar, but always check the real API docs on a client project.
+> **About this project:** MiniEndur is an **Endur-style ETRM development platform** that I designed and built from scratch in Java. It implements the core concepts of Endur development (ab_tran, deal vs tran numbers, statuses, Tables, scripts, ops services) with its own trade engine and OpenJVS-style and OpenComponents-style APIs. It is an independent, clean-room project: it is **not** ION/Openlink software and contains no vendor code. Class names were chosen to feel familiar, but always check the real API docs on a client project.
 
 ## 1. Install (Windows, 10 minutes)
 
